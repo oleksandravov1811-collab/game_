@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Гра Камінь–Ножиці–Бумага</title>
+  <style>
+    body {
+      font-family: "Trebuchet MS", sans-serif;
+      background: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+      margin: 0;
+      padding: 20px;
+      color: #111;
+    }
+
+    h1 {
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .game-container {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 50px;
+    }
+
+    .choices {
+      display: flex;
+      gap: 20px;
+    }
+
+    .choice {
+      width: 100px;
+      height: 100px;
+      border: 3px solid #333;
+      background-color: #5a4636;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.2s;
+    }
+
+    .choice:hover {
+      transform: scale(1.1);
+      background-color: #6d5541;
+    }
+
+    .choice img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .scoreboard {
+      font-size: 18px;
+    }
+
+    .scoreboard h2 {
+      margin-bottom: 10px;
+    }
+
+    .reset-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #333;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .reset-btn:hover {
+      background: #555;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>Гра Камінь–Ножиці–Бумага</h1>
+  <div class="game-container">
+    <div class="choices">
+      <div class="choice" onclick="play('камінь')">
+        <img src="https://img.icons8.com/ios-filled/100/808080/rock.png" alt="камінь">
+      </div>
+      <div class="choice" onclick="play('ножиці')">
+        <img src="https://img.icons8.com/ios-filled/100/000000/scissors.png" alt="ножиці">
+      </div>
+      <div class="choice" onclick="play('бумага')">
+        <img src="https://img.icons8.com/ios-filled/100/ffffff/documents.png" alt="бумага">
+      </div>
+    </div>
+
+    <div class="scoreboard">
+      <h2>Рахунок</h2>
+      <p id="player">Ви: 0</p>
+      <p id="computer">Комп’ютер: 0</p>
+      <p id="draws">Нічиї: 0</p>
+      <p id="result">Зроби свій вибір!</p>
+      <button class="reset-btn" onclick="resetGame()">🔄 Заново</button>
+    </div>
+  </div>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+    let draws = 0;
+
+    function play(userChoice) {
+      const choices = ['камінь', 'ножиці', 'бумага'];
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+      let result = '';
+
+      if (userChoice === computerChoice) {
+        result = `Нічия! Обидва вибрали ${userChoice}.`;
+        draws++;
+      } else if (
+        (userChoice === 'камінь' && computerChoice === 'ножиці') ||
+        (userChoice === 'ножиці' && computerChoice === 'бумага') ||
+        (userChoice === 'бумага' && computerChoice === 'камінь')
+      ) {
+        result = `Ви перемогли! ${userChoice} перемагає ${computerChoice}.`;
+        playerScore++;
+      } else {
+        result = `Комп’ютер виграв! ${computerChoice} перемагає ${userChoice}.`;
+        computerScore++;
+      }
+
+      updateUI(result);
+    }
+
+    function resetGame() {
+      playerScore = 0;
+      computerScore = 0;
+      draws = 0;
+      updateUI("Зроби свій вибір!");
+    }
+
+    function updateUI(message) {
+      document.getElementById('player').innerText = `Ви: ${playerScore}`;
+      document.getElementById('computer').innerText = `Комп’ютер: ${computerScore}`;
+      document.getElementById('draws').innerText = `Нічиї: ${draws}`;
+      document.getElementById('result').innerText = message;
+    }
+  </script>
+</body>
+</html>
+
